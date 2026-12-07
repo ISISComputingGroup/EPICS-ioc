@@ -20,7 +20,6 @@ record(ao, "$(P)STEER_$(STEER_MAG):SP"){
   field(DESC, "Setpoint for steer magnet $(STEER_MAG)")
   field(PREC, "3")
   info(INTEREST, "HIGH")
-  field(UDFS, "NO_ALARM")
   field(EGU, "")
 }
 
@@ -44,11 +43,12 @@ $(IFNOTRECSIM)  field(DOL, "$(STEER_PV).EGU CP")
 record(calcout, "$(P)STEER_$(STEER_MAG):DISABLED:SP"){
   field(DESC, "forward steer val while disabled")
   field(OCAL, "A")
-  field(CALC, "B")
+  field(CALC, "C+B")
 $(IFNOTRECSIM)  field(OUT, "$(STEER_PV):SP PP")
 $(IFRECSIM)     field(OUT, "$(P)STEER_$(STEER_MAG):OUT:_SP PP")
   field(INPA, "$(P)STEER_$(STEER_MAG):SP CP MS")
   field(INPB, "$(P)ENABLE:CORR CP MS")
+  field(INPC, "$(P)STEER_$(STEER_MAG):SP.SEVR CP MS")
   field(DOPT, "Use OCAL")
   field(OOPT, "When Zero")
 }
@@ -56,14 +56,15 @@ $(IFRECSIM)     field(OUT, "$(P)STEER_$(STEER_MAG):OUT:_SP PP")
 record(calcout, "$(P)STEER_$(STEER_MAG):_SP"){
   field(DESC, "determine steer val while enabled")
   field(OCAL, "A+B")
-  field(CALC, "C")
+  field(CALC, "D+C-1")
 $(IFNOTRECSIM)  field(OUT, "$(STEER_PV):SP PP")
 $(IFRECSIM)     field(OUT, "$(P)STEER_$(STEER_MAG):OUT:_SP PP")
   field(INPA, "$(P)STEER_$(STEER_MAG):SP CP MS")
   field(INPB, "$(P)STEERING_$(STEER_MAG):OFFSET CP MS")
   field(INPC, "$(P)ENABLE:CORR")
+  field(INPD, "$(P)STEER_$(STEER_MAG):SP.SEVR CP MS")
   field(DOPT, "Use OCAL")
-  field(OOPT, "When Non-zero")
+  field(OOPT, "When Zero")
 }
 
 record(calcout, "$(P)STEER_$(STEER_MAG):_SP:RESET"){
