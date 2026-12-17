@@ -1,5 +1,5 @@
 global{NS="\$(NS)",P="\$(P)",SUBS="\$(SUBS)",DEBUG="\$(DEBUG=0)"}
-file "$(TOP)/OPCUA-IOC-01App/Db/MAPS_vacuum.template" {
+file "$(TOP)/OPCUA-IOC-01App/Db/TPG_vacuum.template" {
 	pattern{ RECORD_TYPE, PV_NAME, NAME_PREFIX, NAME_SUFFIX}
     { "stringin", "UNIT", "\$(NAME_PREFIX)", ".ENG_UNIT" }
 	{ "bi", "COMMS_ERROR", "\$(NAME_PREFIX)", ".COMM_ERROR" }
@@ -42,9 +42,9 @@ file "$(TOP)/OPCUA-IOC-01App/Db/GEM_Sensor_Status.template" {
 }
 
 file "$(TOP)/OPCUA-IOC-01App/Db/GEM_Vacuum_Pressure_Value.template" {
-	pattern{ RECORD_TYPE, PV_NAME, NAME_PREFIX, NAME_SUFFIX}
-	{ "ai", "PRESSURE_A1", "\$(NAME_PREFIX)", ".TPG_A1.PRESSURE_VALUE" }
-	{ "ai", "PRESSURE_A2", "\$(NAME_PREFIX)", ".TPG_A2.PRESSURE_VALUE" }
-	{ "ai", "PRESSURE_B1", "\$(NAME_PREFIX)", ".TPG_B1.PRESSURE_VALUE" }
-	{ "ai", "PRESSURE_B2", "\$(NAME_PREFIX)", ".TPG_B2.PRESSURE_VALUE" }
+	pattern{ RECORD_TYPE, PV_NAME, NAME_PREFIX, NAME_SUFFIX, DESCRIPTION}
+	{ "ai", "PRESSURE_A1", "\$(NAME_PREFIX)", ".TPG_A1.PRESSURE_VALUE", "PRESSURE A1" }
+	{ "ai", "PRESSURE_A2", "\$(NAME_PREFIX)", ".TPG_A2.PRESSURE_VALUE", "PRESSURE A2" }
+	{ "ai", "PRESSURE_B1", "\$(NAME_PREFIX)", ".TPG_B1.PRESSURE_VALUE", "PRESSURE B1" }
+	{ "ai", "PRESSURE_B2", "\$(NAME_PREFIX)", ".TPG_B2.PRESSURE_VALUE", "PRESSURE B2" }
 }
