@@ -44,7 +44,8 @@ $(APPNAME)_LIBS += utilities pcrecpp pcre libjson zlib
 $(APPNAME)_LIBS += asyn
 $(APPNAME)_LIBS += calc sscan
 $(APPNAME)_LIBS += seq pv
-$(APPNAME)_LIBS_WIN32 += libcurl
+$(APPNAME)_LIBS_WIN32 += libcurl libssl libcrypto
+
 $(APPNAME)_SYS_LIBS_Linux += curl
 $(APPNAME)_SYS_LIBS_WIN32 += wldap32 crypt32 Normaliz
 
