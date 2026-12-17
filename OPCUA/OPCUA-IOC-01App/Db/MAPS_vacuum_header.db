@@ -59,8 +59,8 @@ record(mbbi, "$(P)PLC:VACUUM_STATE") {
 	field(THST, "Venting")
 	field(FRVL, "4")
 	field(FRST, "Tank at atmosphere")
-	field(FIVL, "5")
-	field(FIST, "System in manual mode")
+	field(FVVL, "5")
+	field(FVST, "System in manual mode")
     field(TSE,  "-2")
     field(TPRO, "$(DEBUG=0)")
 }
