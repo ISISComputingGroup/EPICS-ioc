@@ -41,7 +41,7 @@ file "$(TOP)/OPCUA-IOC-01App/Db/GEM_Sensor_Status.template" {
 	{ "mbbi", "MEASURED_VALUE_B2", "\$(NAME_PREFIX)", ".TPG_B2.PRESSURE_STATUS" }
 }
 
-file "$(TOP)/OPCUA-IOC-01App/Db/GEM_Vacuum_Pressure_Value.template" {
+file "$(TOP)/OPCUA-IOC-01App/Db/Vacuum_Pressure_Value.template" {
 	pattern{ RECORD_TYPE, PV_NAME, NAME_PREFIX, NAME_SUFFIX, DESCRIPTION}
 	{ "ai", "PRESSURE_A1", "\$(NAME_PREFIX)", ".TPG_A1.PRESSURE_VALUE", "PRESSURE A1" }
 	{ "ai", "PRESSURE_A2", "\$(NAME_PREFIX)", ".TPG_A2.PRESSURE_VALUE", "PRESSURE A2" }
